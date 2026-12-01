@@ -1,3 +1,25 @@
-/* ADMIN-SETTINGS:{"v":1} */
+/* ADMIN-SETTINGS:{"v":1,"colors":{"cream":"#F3F2E9","paper":"#FAFAF4","sand":"#E5E4D3","ink":"#23261D","ink2":"#4F5446","sea":"#4F5A36","seaDeep":"#262C1B","olive":"#7C7A4A","coral":"#C8874F"},"fontHead":"Cormorant Garamond","fontBody":"Manrope","headWeight":500,"baseSize":17,"headScale":1,"radius":28,"btnRadius":999,"fx":{"preloader":true,"cursor":true,"motion":true,"grain":true,"pink":true},"speed":1} */
 /* Этот файл управляет дизайном сайта. Его записывает админка (раздел «Дизайн»). */
+:root {
+  --cream: #F3F2E9;
+  --paper: #FAFAF4;
+  --sand: #E5E4D3;
+  --ink: #23261D;
+  --ink-2: #4F5446;
+  --sea: #4F5A36;
+  --sea-deep: #262C1B;
+  --olive: #7C7A4A;
+  --coral: #C8874F;
+  --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --h-weight: 500;
+  --base-size: 17px;
+  --h-scale: 1;
+  --radius: 28px;
+  --btn-radius: 999px;
+  --fx-speed: 1;
+  --fx-preloader: on;
+  --fx-cursor: on;
+  --fx-motion: on;
+}
 /* --- Свой CSS --- */
