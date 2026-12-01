@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админка сайта</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- ===== Вход: только по токену GitHub ===== -->
+  <section id="login" class="login">
+    <form id="login-form" class="login__card" autocomplete="off">
+      <div class="login__logo"><img src="../favicon.svg" alt=""><span>Админка сайта</span></div>
+      <h1>Вход по токену GitHub</h1>
+      <p class="muted">Админка открывается только с вашим персональным токеном. Он хранится в этом браузере и никуда, кроме GitHub, не отправляется.</p>
+      <label class="fld">
+        <span>Токен GitHub</span>
+        <input id="login-token" type="password" placeholder="github_pat_…" spellcheck="false" autocapitalize="off" required>
+      </label>
+      <label class="check"><input id="login-remember" type="checkbox"> Запомнить на этом устройстве</label>
+      <div id="login-pick" class="login__pick" hidden>
+        <label class="fld"><span>Токену доступно несколько репозиториев — выберите репозиторий сайта</span><select id="login-repo"></select></label>
+        <button type="button" id="login-pick-ok" class="abtn">Выбрать</button>
+      </div>
+      <p id="login-err" class="login__err" hidden></p>
+      <button id="login-btn" class="abtn primary big" type="submit">Войти</button>
+      <details class="login__help">
+        <summary>Какой токен нужен?</summary>
+        <ol>
+          <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained token</a>.</li>
+          <li>Repository access: <b>Only select repositories</b> → репозиторий сайта.</li>
+          <li>Permissions → Repository → <b>Contents: Read and write</b>. Остальное не нужно.</li>
+          <li>Скопируйте токен и вставьте сюда.</li>
+        </ol>
+      </details>
+    </form>
+  </section>
+
+  <!-- ===== Приложение ===== -->
+  <div id="app" class="app" hidden>
+    <header class="top">
+      <div class="top__left">
+        <button type="button" class="ibtn mob-toggle" id="btn-side" title="Панель" data-icon="menu"></button>
+        <span class="top__brand"><img src="../favicon.svg" alt=""></span>
+        <label class="top__page"><span class="visually-hidden">Страница</span><select id="page-select" title="Страница сайта"></select></label>
+      </div>
+      <div class="seg" id="device" role="group" aria-label="Размер экрана">
+        <button type="button" data-dev="desktop" class="is-on" title="Компьютер" data-icon="desk"></button>
+        <button type="button" data-dev="tablet" title="Планшет" data-icon="tab"></button>
+        <button type="button" data-dev="mobile" title="Телефон" data-icon="phone"></button>
+      </div>
+      <div class="top__right">
+        <button type="button" class="ibtn" id="btn-undo" title="Отменить (Ctrl+Z)" data-icon="undo" disabled></button>
+        <button type="button" class="ibtn" id="btn-redo" title="Вернуть (Ctrl+Shift+Z)" data-icon="redo" disabled></button>
+        <button type="button" class="abtn ghost" id="btn-history"><i data-icon="history"></i><span>История</span></button>
+        <button type="button" class="abtn ghost" id="btn-preview"><i data-icon="eye"></i><span>Предпросмотр</span></button>
+        <button type="button" class="abtn primary" id="btn-publish"><span>Опубликовать</span><b id="dirty-count" hidden>0</b></button>
+        <div class="acc">
+          <button type="button" class="acc__btn" id="acc-btn" aria-haspopup="true"><span id="acc-name">…</span></button>
+          <div class="acc__menu" id="acc-menu" hidden>
+            <a id="acc-repo" href="#" target="_blank" rel="noopener">репозиторий</a>
+            <a id="acc-site" href="../" target="_blank" rel="noopener">Открыть сайт</a>
+            <button type="button" id="btn-discard">Отменить все правки</button>
+            <button type="button" id="btn-logout">Выйти</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <aside class="side" id="side">
+      <nav class="tabs" role="tablist">
+        <button type="button" data-tab="blocks" class="is-on">Блоки</button>
+        <button type="button" data-tab="design">Дизайн</button>
+        <button type="button" data-tab="seo">SEO</button>
+        <button type="button" data-tab="site">Сайт</button>
+        <button type="button" data-tab="files">Файлы</button>
+      </nav>
+      <div class="panel" id="panel-blocks"></div>
+      <div class="panel" id="panel-design" hidden></div>
+      <div class="panel" id="panel-seo" hidden></div>
+      <div class="panel" id="panel-site" hidden></div>
+      <div class="panel" id="panel-files" hidden></div>
+    </aside>
+
+    <main class="stage" id="stage">
+      <div class="frame-wrap" id="frame-wrap">
+        <iframe id="frame" title="Редактируемая страница"></iframe>
+        <div class="overlay" id="overlay">
+          <div class="hbox" id="hover-box" hidden></div>
+          <div class="sbox" id="sel-box" hidden><span class="sbox__tag" id="sel-tag"></span></div>
+          <div class="tbar" id="tbar" hidden>
+            <button type="button" data-fmt="strong" title="Жирный"><b>Ж</b></button>
+            <button type="button" data-fmt="em" title="Курсив цветом акцента"><i>К</i></button>
+            <button type="button" data-fmt="link" title="Сделать ссылкой" data-icon="link"></button>
+            <button type="button" data-fmt="ph" title="Розовая заглушка" class="tbar__ph">Заглушка</button>
+            <button type="button" data-fmt="clear" title="Убрать оформление">Очистить</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <aside class="insp" id="insp"></aside>
+  </div>
+
+  <div class="busy" id="busy" hidden><div class="busy__card"><span class="spin"></span><span id="busy-text">Загрузка…</span></div></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <input type="file" id="file-input" accept="image/*" hidden>
+  <input type="file" id="file-any" hidden>
+
+  <script src="admin.js"></script>
+</body>
+</html>
