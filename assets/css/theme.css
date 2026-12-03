@@ -1,15 +1,15 @@
-/* ADMIN-SETTINGS:{"v":1,"colors":{"cream":"#F3F2E9","paper":"#FAFAF4","sand":"#E5E4D3","ink":"#23261D","ink2":"#4F5446","sea":"#4F5A36","seaDeep":"#262C1B","olive":"#7C7A4A","coral":"#C8874F"},"fontHead":"Cormorant Garamond","fontBody":"Manrope","headWeight":500,"baseSize":17,"headScale":1,"radius":28,"btnRadius":999,"fx":{"preloader":true,"cursor":true,"motion":true,"grain":true,"pink":true},"speed":1} */
+/* ADMIN-SETTINGS:{"v":1,"colors":{"cream":"#F7EFE6","paper":"#FCF7F1","sand":"#EEDCCB","ink":"#2A1E19","ink2":"#5B4A42","sea":"#9C4A2F","seaDeep":"#3A1F17","olive":"#7A6A3F","coral":"#D9894F"},"fontHead":"Cormorant Garamond","fontBody":"Manrope","headWeight":500,"baseSize":17,"headScale":1,"radius":28,"btnRadius":999,"fx":{"preloader":true,"cursor":true,"motion":true,"grain":true,"pink":true},"speed":1} */
 /* Этот файл управляет дизайном сайта. Его записывает админка (раздел «Дизайн»). */
 :root {
-  --cream: #F3F2E9;
-  --paper: #FAFAF4;
-  --sand: #E5E4D3;
-  --ink: #23261D;
-  --ink-2: #4F5446;
-  --sea: #4F5A36;
-  --sea-deep: #262C1B;
-  --olive: #7C7A4A;
-  --coral: #C8874F;
+  --cream: #F7EFE6;
+  --paper: #FCF7F1;
+  --sand: #EEDCCB;
+  --ink: #2A1E19;
+  --ink-2: #5B4A42;
+  --sea: #9C4A2F;
+  --sea-deep: #3A1F17;
+  --olive: #7A6A3F;
+  --coral: #D9894F;
   --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --h-weight: 500;
